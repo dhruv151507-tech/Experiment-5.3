@@ -1,0 +1,30 @@
+# Sample API calls
+
+# Get all categories
+GET http://localhost:3000/api/catalog/categories
+
+# Create category (POST JSON)
+POST http://localhost:3000/api/catalog/categories
+{
+  "name": "Accessories",
+  "slug": "accessories"
+}
+
+# Create product
+POST http://localhost:3000/api/catalog/products
+{
+  "title": "Example Product",
+  "slug": "example-product",
+  "description": "Demo",
+  "sku": "EX-1",
+  "tags": ["demo"],
+  "variants": [
+    { "sku": "EX-1-01", "attributes": [{ "name":"color","value":"red" }], "price": 19.99, "inventory": { "qty": 100 } }
+  ]
+}
+
+# Search example: find by text q and price range
+GET http://localhost:3000/api/catalog/products?q=phone&minPrice=600&maxPrice=800
+
+# Filter by attributes (JSON encoded)
+GET http://localhost:3000/api/catalog/products?attributes=[{"name":"color","value":"black"}]
